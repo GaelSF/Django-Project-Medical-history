@@ -1,0 +1,132 @@
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #1f4e79;
+    margin-bottom: 5px;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 15px 0;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.card {
+    border: 1px solid #ccc;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.table th {
+    background-color: #f0f4f8;
+    font-weight: bold;
+}
+
+.table th, .table td {
+    border: 1px solid #aaa;
+    padding: 6px;
+    text-align: center;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-size: 9px;
+    text-align: center;
+    color: #777;
+}
+</style>
+
+<div class="header">
+    <h1>Historial Medico Pediatrico</h1>
+    <p>Clinica de Seguimiento Infantil</p>
+</div>
+
+
+
+<div class="card">
+    <table width="100%">
+        <tr>
+            <td width="70%">
+                <p><strong>Paciente:</strong> {{ paciente.nombre }}</p>
+                <p><strong>Sexo:</strong> {{ paciente.get_sexo_display }}</p>
+                <p><strong>Fecha de nacimiento:</strong> {{ paciente.fecha_nacimiento }}</p>
+            </td>
+            <td width="30%" align="right">
+                {% if paciente.foto %}
+                <img src="{{ paciente.foto.path }}" width="100">
+                {% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+
+<hr>
+
+<h3>Curvas de crecimiento</h3>
+
+<div class="card">
+    <img src="{{ ruta_talla }}" width="450">
+    <br><br>
+    <img src="{{ ruta_masa }}" width="450">
+</div>
+
+<hr>
+
+<h3>Mediciones</h3>
+
+<table class="table">
+<tr>
+    <th>Fecha</th>
+    <th>Talla (cm)</th>
+    <th>Masa (kg)</th>
+</tr>
+{% for m in mediciones %}
+<tr>
+    <td>{{ m.fecha }}</td>
+    <td>{{ m.talla_cm }}</td>
+    <td>{{ m.masa_kg }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<h3>Historial de vacunas</h3>
+
+<table class="table">
+<tr>
+    <th>Vacuna</th>
+    <th>Fecha</th>
+</tr>
+{% for v in vacunas %}
+<tr>
+    <td>{{ v.vacuna.nombre }}</td>
+    <td>{{ v.fecha }}</td>
+</tr>
+{% endfor %}
+</table>
+
+
+<div class="footer">
+    Documento generado el {% now "d/m/Y H:i" %} —
+    Sistema de Historial Medico
+</div>

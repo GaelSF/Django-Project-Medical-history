@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+</head>
+<body>
+
+<a href="{% url 'exportar_pdf' paciente.id %}" class="btn btn-danger mt-3">
+  Exportar historial en PDF
+</a>
+
+
+<div class="container mt-4">
+
+  <h2 class="mb-4">Historial clínico — {{ paciente.nombre }}</h2>
+
+  <div class="row text-center">
+    <div class="col-md-3">
+      <div class="card shadow">
+        <div class="card-body">
+          <h6>Edad</h6>
+          <h4>{{ paciente.edad_meses }} meses</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow">
+        <div class="card-body">
+          <h6>Última talla</h6>
+          <h4>{{ tallas|last }} cm</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow">
+        <div class="card-body">
+          <h6>Última masa</h6>
+          <h4>{{ masas|last }} kg</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card shadow">
+        <div class="card-body">
+          <h6>Vacunas</h6>
+          <h4>{{ paciente.vacunacion_set.count }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+<div class="row mt-5">
+  <div class="col-md-6">
+    <canvas id="graficaTalla"></canvas>
+  </div>
+  <div class="col-md-6">
+    <canvas id="graficaMasa"></canvas>
+  </div>
+</div>
+
+
+<script>
+const fechas = {{ fechas|safe }};
+const tallas = {{ tallas|safe }};
+const masas = {{ masas|safe }};
+
+new Chart(document.getElementById('graficaTalla'), {
+    type: 'line',
+    data: {
+        labels: fechas,
+        datasets: [{
+            label: 'Talla (cm)',
+            data: tallas,
+            borderWidth: 2,
+            tension: 0.4
+        }]
+    }
+});
+
+new Chart(document.getElementById('graficaMasa'), {
+    type: 'line',
+    data: {
+        labels: fechas,
+        datasets: [{
+            label: 'Masa (kg)',
+            data: masas,
+            borderWidth: 2,
+            tension: 0.4
+        }]
+    }
+});
+</script>
+
+<h4 class="mt-5">Mediciones</h4>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Fecha</th>
+      <th>Talla (cm)</th>
+      <th>Masa (kg)</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for m in paciente.mediciones.all %}
+    <tr>
+      <td>{{ m.fecha }}</td>
+      <td>{{ m.talla_cm }}</td>
+      <td>{{ m.masa_kg }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+
+</body>
+</html>
